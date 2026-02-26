@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "n8n AI Architect",
+  "version": "1.0",
+  "description": "D-NLG Extension for n8n",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "n8n Architect"
+  },
+  "permissions": [
+    "clipboardWrite",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://localhost:5678/*"
+  ]
+}
