@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useMemo } from 'react';
-import ReactFlow, { Background, Controls, Node, Edge } from 'reactflow';
+import ReactFlow, { Background, BackgroundVariant, Controls, Node, Edge } from 'reactflow';
 import 'reactflow/dist/style.css';
 // import { N8nWorkflow } from 'd-nlg'; // N8nWorkflow might be type-only
 
@@ -42,20 +42,23 @@ export default function SketchCanvas({ workflow }: SketchCanvasProps) {
       id: node.name,
       type: 'default',
       position: { x: node.position[0], y: node.position[1] },
-      data: { 
+      data: {
         label: (
-          <div style={{ padding: '8px', textAlign: 'center' }}>
-            <strong>{node.name}</strong>
-            <br />
-            <small>{node.type.split('.').pop()}</small>
+          <div style={{ padding: '10px 12px', textAlign: 'left' }}>
+            <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#4338ca' }}>
+              {node.type.split('.').pop()}
+            </div>
+            <strong style={{ fontSize: 15, color: '#1e1b4b' }}>{node.name}</strong>
           </div>
-        ) 
+        )
       },
-      style: { 
-        background: '#fff',
-        border: '1px solid #ddd',
-        borderRadius: '8px',
-        width: 150,
+      style: {
+        background: '#ffffff',
+        border: '1px solid #c7d2fe',
+        borderTop: '4px solid #4338ca',
+        borderRadius: '10px',
+        boxShadow: '0 8px 24px rgba(67,56,202,0.16)',
+        width: 190,
       },
     }));
   }, [workflow.nodes]);
@@ -73,6 +76,7 @@ export default function SketchCanvas({ workflow }: SketchCanvasProps) {
                target: conn.node,
                // removing handle IDs for default compatibility
                animated: true,
+              style: { stroke: '#4338ca', strokeWidth: 2 },
                label: outputIndex === 0 ? 'True' : outputIndex === 1 ? 'False' : undefined,
              });
            });
@@ -84,15 +88,28 @@ export default function SketchCanvas({ workflow }: SketchCanvasProps) {
   }, [workflow.connections]);
 
   return (
-    <div style={{ width: '100%', height: '100vh', background: '#f8fdff' }}>
+    <div style={{ width: '100%', height: '100vh', background: '#eef2ff', position: 'relative' }}>
       <ReactFlow
         nodes={nodes}
         edges={edges}
         fitView
+        fitViewOptions={{ padding: 0.35 }}
       >
-        <Background color="#ccc" gap={20} />
+        <Background variant={BackgroundVariant.Lines} color="#c7d2fe" gap={28} />
         <Controls />
       </ReactFlow>
+      {nodes.length === 0 && (
+        <div style={{
+          position: 'absolute', top: '42%', left: '50%', transform: 'translate(-50%, -50%)',
+          textAlign: 'center', color: '#475569', pointerEvents: 'none', maxWidth: 420, padding: '0 24px',
+        }}>
+          <div style={{ fontSize: 20, fontWeight: 700, color: '#1e1b4b', marginBottom: 8 }}>Your canvas is empty</div>
+          <div style={{ fontSize: 14, lineHeight: 1.6 }}>
+            Type one workflow step per line below — for example a webhook
+            trigger, a condition, then a Slack post — and press Visualize.
+          </div>
+        </div>
+      )}
     </div>
   );
 }

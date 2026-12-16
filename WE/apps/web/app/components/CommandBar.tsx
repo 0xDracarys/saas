@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Box, Paper, TextField, IconButton, Fab, Tooltip } from '@mui/material';
+import { Box, Button, Paper, TextField, IconButton, Fab, Tooltip, Typography } from '@mui/material';
 import SendIcon from '@mui/icons-material/Send';
 import AutoFixHighIcon from '@mui/icons-material/AutoFixHigh';
 import ContentCopyIcon from '@mui/icons-material/ContentCopy';
@@ -81,7 +81,9 @@ export default function CommandBar({ onWorkflowUpdate }: CommandBarProps) {
           display: 'flex',
           alignItems: 'center',
           borderRadius: 4,
-          backgroundColor: '#f3edf7',
+          backgroundColor: '#ffffff',
+        border: '1px solid #c7d2fe',
+        boxShadow: '0 16px 40px rgba(67,56,202,0.18)',
         }}
       >
         <TextField
@@ -95,11 +97,14 @@ export default function CommandBar({ onWorkflowUpdate }: CommandBarProps) {
           InputProps={{ disableUnderline: true }}
           sx={{ mr: 2 }}
         />
-        <Tooltip title="Visualize">
-          <IconButton onClick={handleCompile} color="primary">
-            <AutoFixHighIcon />
-          </IconButton>
-        </Tooltip>
+        <Button
+          onClick={handleCompile}
+          variant="contained"
+          startIcon={<AutoFixHighIcon />}
+          sx={{ backgroundColor: '#4338ca', borderRadius: 3, px: 2.5, py: 1.1, fontWeight: 700, textTransform: 'none', whiteSpace: 'nowrap', '&:hover': { backgroundColor: '#3730a3' } }}
+        >
+          Visualize
+        </Button>
         <Tooltip title="Copy JSON">
           <IconButton onClick={handleCopyToClipboard} color="primary">
             <ContentCopyIcon />
@@ -116,6 +121,9 @@ export default function CommandBar({ onWorkflowUpdate }: CommandBarProps) {
           </Fab>
         </Tooltip>
       </Paper>
+      <Typography variant="caption" sx={{ display: 'block', textAlign: 'center', mt: 1, color: '#475569' }}>
+        One step per line — trigger, condition, action. Copy JSON exports the compiled n8n workflow.
+      </Typography>
     </Box>
   );
 }
